@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#12372a" />
+    <meta
+      name="description"
+      content="날짜별 인원, 성비, 노회 분포를 균형 있게 맞추는 조 편성기"
+    />
+    <title>균형 조 편성기</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="topbar" aria-label="주요 기능">
+        <a class="brand" href="#top" aria-label="균형 조 편성기 처음으로">
+          <span class="brand-mark">조</span>
+          <span>균형 조 편성기</span>
+        </a>
+        <div class="topbar-actions">
+          <a class="vote-nav-link" href="/2026">2026 조식 투표</a>
+          <div class="privacy-pill">
+            <span class="status-dot"></span>
+            명단은 이 브라우저 탭 안에서만 처리됩니다
+          </div>
+        </div>
+      </nav>
+      <div class="hero-copy" id="top">
+        <p class="eyebrow">BALANCED GROUP PLANNER</p>
+        <h1>모이는 날이 달라도,<br /><em>고르게 어울리도록.</em></h1>
+        <p class="hero-description">
+          날짜별 참석 인원과 남녀 비율, 노회 분포를 한 번에 계산해<br class="desktop-only" />
+          가장 균형 잡힌 조합을 찾습니다.
+        </p>
+        <div class="hero-steps" aria-label="사용 순서">
+          <span><b>01</b> 명단 입력</span>
+          <i></i>
+          <span><b>02</b> 자동 편성</span>
+          <i></i>
+          <span><b>03</b> 결과 저장</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="workspace section-shell" aria-labelledby="settings-title">
+        <div class="section-heading">
+          <div>
+            <p class="step-label">STEP 1</p>
+            <h2 id="settings-title">편성 기준을 정해주세요</h2>
+            <p>인원 비율은 해당 날짜에 실제 참석하는 사람을 기준으로 계산합니다.</p>
+          </div>
+          <button class="text-button" id="reset-all" type="button">전체 초기화</button>
+        </div>
+
+        <div class="settings-grid">
+          <label class="field-card">
+            <span class="field-title">조 개수</span>
+            <span class="number-control">
+              <button type="button" data-step-target="group-count" data-step="-1" aria-label="조 개수 줄이기">−</button>
+              <input id="group-count" type="number" min="2" max="30" value="10" inputmode="numeric" />
+              <button type="button" data-step-target="group-count" data-step="1" aria-label="조 개수 늘리기">＋</button>
+            </span>
+            <small>2~30개 조</small>
+          </label>
+
+          <label class="field-card field-card-wide">
+            <span class="field-title">균형을 계산할 날짜</span>
+            <input id="balance-days" type="text" value="수, 목, 금" placeholder="예: 수, 목, 금" />
+            <small>쉼표로 구분하세요. 참석 기간은 자동으로 날짜 목록으로 펼칩니다.</small>
+          </label>
+
+          <label class="field-card">
+            <span class="field-title">재현용 번호</span>
+            <input id="seed" type="text" value="2026" maxlength="40" />
+            <small>같은 번호면 같은 결과</small>
+          </label>
+        </div>
+
+        <details class="advanced-panel">
+          <summary>균형 우선순위 조절 <span>고급 설정</span></summary>
+          <div class="weight-grid">
+            <label>
+              <span><b>날짜별 인원</b><output id="headcount-weight-output">5</output></span>
+              <input id="headcount-weight" type="range" min="0" max="10" value="5" />
+            </label>
+            <label>
+              <span><b>남녀 비율</b><output id="gender-weight-output">4</output></span>
+              <input id="gender-weight" type="range" min="0" max="10" value="4" />
+            </label>
+            <label>
+              <span><b>노회 분포</b><output id="region-weight-output">3</output></span>
+              <input id="region-weight" type="range" min="0" max="10" value="3" />
+            </label>
+          </div>
+        </details>
+      </section>
+
+      <section class="roster section-shell" aria-labelledby="roster-title">
+        <div class="section-heading roster-heading">
+          <div>
+            <p class="step-label">STEP 2</p>
+            <h2 id="roster-title">참가자 명단을 확인하세요</h2>
+            <p>성별·노회·참석일이 모두 있어야 세 기준을 정확히 맞출 수 있습니다.</p>
+          </div>
+          <div class="roster-count"><strong id="people-count">0</strong><span>명</span></div>
+        </div>
+
+        <div class="import-panel">
+          <div class="import-copy">
+            <span class="import-icon" aria-hidden="true">↘</span>
+            <div>
+              <strong>엑셀이나 구글 시트에서 바로 가져오기</strong>
+              <p>헤더를 포함해 복사한 뒤 붙여넣으세요. CSV 파일도 열 수 있습니다.</p>
+            </div>
+          </div>
+          <div class="button-row">
+            <button class="button secondary" id="load-source" type="button">익명 샘플 불러오기</button>
+            <button class="button secondary" id="open-paste" type="button">표 붙여넣기</button>
+            <label class="button secondary file-button">
+              CSV 열기
+              <input id="file-input" type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values" />
+            </label>
+            <button class="button ghost" id="download-template" type="button">빈 CSV 양식</button>
+          </div>
+        </div>
+
+        <div class="paste-panel" id="paste-panel" hidden>
+          <div class="paste-help">
+            <strong>표 데이터를 붙여넣으세요</strong>
+            <span>필수 헤더: 이름, 성별, 노회, 참석일 · 선택: 조장, 고정조, 비고</span>
+          </div>
+          <textarea
+            id="paste-input"
+            rows="8"
+            spellcheck="false"
+            placeholder="이름&#9;성별&#9;노회&#9;참석일&#9;조장&#9;고정조&#10;홍길동&#9;남&#9;서울&#9;수,목,금&#9;예&#9;"
+          ></textarea>
+          <div class="paste-actions">
+            <label><input id="append-import" type="checkbox" /> 기존 명단 뒤에 추가</label>
+            <span></span>
+            <button class="button ghost" id="close-paste" type="button">닫기</button>
+            <button class="button primary small" id="apply-paste" type="button">명단 적용</button>
+          </div>
+        </div>
+
+        <div id="notice-area" class="notice-area" aria-live="polite"></div>
+
+        <div class="table-toolbar">
+          <div class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input id="search-people" type="search" placeholder="이름 또는 노회 검색" />
+          </div>
+          <div class="button-row compact">
+            <button class="button ghost" id="load-demo" type="button">예시 데이터</button>
+            <button class="button ghost" id="add-person" type="button">＋ 참가자 추가</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="people-table">
+            <thead>
+              <tr>
+                <th scope="col">이름</th>
+                <th scope="col">성별</th>
+                <th scope="col">노회</th>
+                <th scope="col">참석일</th>
+                <th scope="col" class="center">조장</th>
+                <th scope="col">고정조</th>
+                <th scope="col">비고</th>
+                <th scope="col"><span class="sr-only">삭제</span></th>
+              </tr>
+            </thead>
+            <tbody id="people-body"></tbody>
+          </table>
+          <div class="empty-state" id="empty-state">
+            <span>◎</span>
+            <strong>아직 참가자가 없습니다</strong>
+            <p>표를 붙여넣거나 참가자를 직접 추가해 시작하세요.</p>
+          </div>
+        </div>
+
+        <div class="run-bar">
+          <div>
+            <strong id="ready-title">명단을 입력해주세요</strong>
+            <span id="ready-description">필수 정보가 준비되면 자동 편성을 시작할 수 있습니다.</span>
+          </div>
+          <button class="button action" id="run-allocation" type="button" disabled>
+            <span>균형 조 편성 시작</span>
+            <b aria-hidden="true">→</b>
+          </button>
+        </div>
+      </section>
+
+      <section class="results section-shell" id="results" aria-labelledby="results-title" hidden>
+        <div class="section-heading results-heading">
+          <div>
+            <p class="step-label">STEP 3</p>
+            <h2 id="results-title">편성 결과</h2>
+            <p id="result-caption">날짜별 균형 상태를 확인한 뒤 결과를 저장하세요.</p>
+          </div>
+          <div class="button-row">
+            <button class="button secondary" id="rerun-allocation" type="button">다른 조합 찾기</button>
+            <button class="button primary" id="export-members" type="button">조별 명단 CSV</button>
+            <button class="button ghost" id="export-stats" type="button">통계 CSV</button>
+            <button class="button ghost" id="print-results" type="button">인쇄</button>
+          </div>
+        </div>
+
+        <div class="quality-cards" id="quality-cards"></div>
+        <div class="result-warnings" id="result-warnings"></div>
+
+        <div class="result-tabs" role="tablist" aria-label="결과 보기">
+          <button class="active" type="button" role="tab" data-result-view="cards">조별 명단</button>
+          <button type="button" role="tab" data-result-view="daily">날짜별 통계</button>
+          <button type="button" role="tab" data-result-view="regions">노회 분포</button>
+        </div>
+
+        <div class="result-view" id="view-cards"></div>
+        <div class="result-view" id="view-daily" hidden></div>
+        <div class="result-view" id="view-regions" hidden></div>
+      </section>
+    </main>
+
+    <footer>
+      <span>균형 조 편성기</span>
+      <p>자동 결과는 최종안이 아닙니다. 특별한 관계나 배려 사항은 편성 후 한 번 더 확인해주세요.</p>
+    </footer>
+
+    <datalist id="region-options"></datalist>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="description" content="2026 조식 메뉴 투표와 실시간 결과" />
+    <title>2026 조식 메뉴 투표</title>
+    <link rel="stylesheet" href="/vote.css" />
+  </head>
+  <body>
+    <nav class="site-utility" aria-label="서비스 이동">
+      <a href="/">균형 조 편성기</a>
+      <a href="/2026/results">투표 결과</a>
+    </nav>
+
+    <main class="vote-main">
+      <section id="vote-view" aria-labelledby="vote-title">
+        <form id="vote-form" novalidate>
+          <div class="menu-sheet">
+            <header class="menu-header">
+              <p class="menu-kicker">2026 BREAKFAST</p>
+              <h1 id="vote-title">· 조 식 ·</h1>
+              <hr />
+            </header>
+
+            <fieldset id="menu-fieldset" disabled>
+              <legend class="sr-only">먹고 싶은 조식 메뉴 한 가지 선택</legend>
+              <div class="menu-list">
+                <label class="menu-option" data-menu-id="scallop_mallow_soup">
+                  <input type="radio" name="menu" value="scallop_mallow_soup" />
+                  <span class="menu-name">가리비 아욱국</span>
+                  <span class="menu-price">₩16,000</span>
+                </label>
+                <label class="menu-option" data-menu-id="beef_bone_ugeoji_soup">
+                  <input type="radio" name="menu" value="beef_bone_ugeoji_soup" />
+                  <span class="menu-name">사골 우거지 해장국</span>
+                  <span class="menu-price">₩16,000</span>
+                </label>
+                <label class="menu-option" data-menu-id="abalone_seaweed_soup">
+                  <input type="radio" name="menu" value="abalone_seaweed_soup" />
+                  <span class="menu-name">전복 미역국</span>
+                  <span class="menu-price">₩16,000</span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="vote-actions">
+            <p class="instruction">한 메뉴를 선택해 주세요. 같은 브라우저에서는 나중에 선택을 바꿀 수 있습니다.</p>
+            <button id="vote-submit" class="ink-button" type="submit" disabled>메뉴를 선택해 주세요</button>
+            <p id="vote-status" class="status-message" role="status" aria-live="polite">투표 상태를 확인하고 있습니다.</p>
+            <button id="retry-poll" class="text-link retry-link" type="button" hidden>다시 시도</button>
+            <a class="text-link" href="/2026/results">실시간 결과 보기</a>
+          </div>
+        </form>
+      </section>
+
+      <section id="results-view" aria-labelledby="results-title" hidden>
+        <div class="results-sheet">
+          <header class="menu-header results-header">
+            <p class="menu-kicker">2026 BREAKFAST</p>
+            <h1 id="results-title">· 투표 결과 ·</h1>
+            <hr />
+            <p id="result-summary" class="result-summary" aria-live="polite">결과를 불러오고 있습니다.</p>
+          </header>
+          <div id="result-list" class="result-list"></div>
+        </div>
+
+        <div class="result-actions">
+          <button id="refresh-results" class="ink-button" type="button">결과 새로고침</button>
+          <p id="result-status" class="status-message" role="status" aria-live="polite"></p>
+          <a class="text-link" href="/2026">투표 화면으로 돌아가기</a>
+        </div>
+      </section>
+
+      <aside id="storage-note" class="storage-note" aria-live="polite" hidden></aside>
+    </main>
+
+    <footer class="vote-footer">
+      <span>익명 투표</span>
+      <p>개인정보 없이 이 브라우저의 익명 식별값만 사용합니다.</p>
+    </footer>
+
+    <script type="module" src="/src/vote-app.js"></script>
+  </body>
+</html>

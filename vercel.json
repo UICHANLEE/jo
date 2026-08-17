@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "functions": {
+    "server.mjs": {
+      "includeFiles": [
+        "index.html",
+        "styles.css",
+        "vote.html",
+        "vote.css",
+        "src/**",
+        "data/sample_participants.csv"
+      ]
+    }
+  }
+}

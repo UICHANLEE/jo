@@ -1,0 +1,18 @@
+.git
+.vercel
+node_modules
+.env
+.env.*
+!.env.example
+
+# 로컬 개인정보 및 생성 산출물
+data/source_participants.csv
+outputs
+artifact_work
+
+# 테스트와 디자인 검증 자료는 런타임 번들에 포함하지 않습니다.
+tests
+qa-vote-*
+design-qa.md
+coverage
+*.log

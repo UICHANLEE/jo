@@ -1,0 +1,22 @@
+{
+  "name": "balanced-group-maker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "균형 조 편성기와 Neon 기반 2026 조식 메뉴 투표",
+  "scripts": {
+    "dev": "VOTE_STORE=memory node server.mjs",
+    "migrate:2026": "node scripts/migrate-2026.mjs",
+    "start": "node server.mjs",
+    "test": "node --test",
+    "check": "npm run test"
+  },
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.1.0",
+    "dotenv": "^17.4.2",
+    "express": "5.1.0"
+  }
+}
